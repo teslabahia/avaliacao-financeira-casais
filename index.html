@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramentas para Casais - Avaliação Financeira</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="container">
+            <header class="header">
+                <h1 class="main-title">Ferramentas para Casais - Avaliação Financeira</h1>
+                <p class="subtitle">Descubra como suas finanças impactam seu relacionamento</p>
+                <p class="description">Um programa completo baseado em métodos científicos e melhores práticas para avaliar e fortalecer a saúde financeira do seu casal. Complete as 4 sessões e descubra insights valiosos sobre sua parceria financeira.</p>
+            </header>
+
+            <div class="tools-grid">
+                <div class="tool-card" data-session="1">
+                    <div class="tool-icon">🎯</div>
+                    <h3 class="tool-title">Jogo dos Objetivos por Prioridade</h3>
+                    <p class="tool-description">Avalie a importância dos objetivos financeiros em escala de 1 a 6 e descubra o alinhamento do casal</p>
+                    <button class="btn btn--primary" onclick="startSession(1)">Iniciar Sessão</button>
+                </div>
+
+                <div class="tool-card" data-session="2">
+                    <div class="tool-icon">💎</div>
+                    <h3 class="tool-title">Jogo dos Valores</h3>
+                    <p class="tool-description">Avalie e compare seus valores financeiros como casal para fortalecer a parceria</p>
+                    <button class="btn btn--primary" onclick="startSession(2)">Iniciar Sessão</button>
+                </div>
+
+                <div class="tool-card" data-session="3">
+                    <div class="tool-icon">🔍</div>
+                    <h3 class="tool-title">Escala de Transparência Financeira</h3>
+                    <p class="tool-description">Avalie o nível de transparência financeira no relacionamento do casal</p>
+                    <button class="btn btn--primary" onclick="startSession(3)">Iniciar Sessão</button>
+                </div>
+
+                <div class="tool-card" data-session="4">
+                    <div class="tool-icon">❤️</div>
+                    <h3 class="tool-title">Escala de Satisfação Financeira Conjugal</h3>
+                    <p class="tool-description">Avalie a qualidade da relação financeira do seu casal com base em critérios científicos</p>
+                    <button class="btn btn--primary" onclick="startSession(4)">Iniciar Sessão</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session 1: Objetivos por Prioridade -->
+    <div id="session-1" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="backToHome()">← Voltar</button>
+            <div class="session-header">
+                <div class="session-icon">🎯</div>
+                <h2 class="session-title">Jogo dos Objetivos por Prioridade</h2>
+                <p class="session-instructions">Avalie cada objetivo de <strong>1 (Nada importante)</strong> a <strong>6 (Extremamente importante)</strong></p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-1"></div>
+            </div>
+
+            <div class="form-container">
+                <form id="form-session-1">
+                    <div class="partners-grid">
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro A</h3>
+                            <div id="partner-a-1"></div>
+                        </div>
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro B</h3>
+                            <div id="partner-b-1"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--large">Calcular Alinhamento</button>
+                </form>
+            </div>
+
+            <div id="results-1" class="results-section" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Session 2: Jogo dos Valores -->
+    <div id="session-2" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="backToHome()">← Voltar</button>
+            <div class="session-header">
+                <div class="session-icon">💎</div>
+                <h2 class="session-title">Jogo dos Valores</h2>
+                <p class="session-instructions">Avalie cada afirmação de <strong>1 (Discordo totalmente)</strong> a <strong>5 (Concordo totalmente)</strong></p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-2"></div>
+            </div>
+
+            <div class="form-container">
+                <form id="form-session-2">
+                    <div class="partners-grid">
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro A</h3>
+                            <div id="partner-a-2"></div>
+                        </div>
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro B</h3>
+                            <div id="partner-b-2"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--large">Calcular Compatibilidade</button>
+                </form>
+            </div>
+
+            <div id="results-2" class="results-section" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Session 3: Transparência Financeira -->
+    <div id="session-3" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="backToHome()">← Voltar</button>
+            <div class="session-header">
+                <div class="session-icon">🔍</div>
+                <h2 class="session-title">Escala de Transparência Financeira</h2>
+                <p class="session-instructions">Responda com honestidade de <strong>1 (Nunca)</strong> a <strong>5 (Sempre)</strong></p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-3"></div>
+            </div>
+
+            <div class="form-container">
+                <form id="form-session-3">
+                    <div class="partners-grid">
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro A</h3>
+                            <div id="partner-a-3"></div>
+                        </div>
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro B</h3>
+                            <div id="partner-b-3"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--large">Calcular Transparência</button>
+                </form>
+            </div>
+
+            <div id="results-3" class="results-section" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Session 4: Satisfação Financeira Conjugal -->
+    <div id="session-4" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="backToHome()">← Voltar</button>
+            <div class="session-header">
+                <div class="session-icon">❤️</div>
+                <h2 class="session-title">Escala de Satisfação Financeira Conjugal</h2>
+                <p class="session-instructions">Avalie de <strong>1 (Discordo totalmente)</strong> a <strong>7 (Concordo totalmente)</strong></p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-4"></div>
+            </div>
+
+            <div class="form-container">
+                <form id="form-session-4">
+                    <div class="partners-grid">
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro A</h3>
+                            <div id="partner-a-4"></div>
+                        </div>
+                        <div class="partner-form">
+                            <h3 class="partner-title">Parceiro B</h3>
+                            <div id="partner-b-4"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--large">Calcular Satisfação</button>
+                </form>
+            </div>
+
+            <div id="results-4" class="results-section" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Instagram Share Page -->
+    <div id="share-page" class="page">
+        <div class="container">
+            <button class="btn-back" onclick="backToHome()">← Voltar</button>
+            <div class="share-container">
+                <h2 class="share-title">Compartilhe no Instagram! 📱</h2>
+                <p class="share-description">Ajude outros casais a melhorarem suas finanças compartilhando esta ferramenta</p>
+                
+                <div class="share-card" id="share-card">
+                    <div class="share-card-content">
+                        <div class="share-icon">💰</div>
+                        <h3>Ferramentas para Casais</h3>
+                        <p>Avaliação Financeira Completa</p>
+                        <div class="share-cta">Teste você também!</div>
+                    </div>
+                </div>
+
+                <button class="btn btn--primary btn--large" onclick="copyLink()">📋 Copiar Link</button>
+                
+                <div class="share-suggestions">
+                    <h4>Sugestões de Legenda:</h4>
+                    <div class="suggestion-box">
+                        <p>"Descobri esta ferramenta incrível para avaliar as finanças do casal! 💑💰 São 4 sessões completas baseadas em métodos científicos. Vale muito a pena fazer juntos! Link nos comentários 👇"</p>
+                    </div>
+                    
+                    <h4>Hashtags Sugeridas:</h4>
+                    <div class="hashtags">
+                        #FinançasACasal #PlanejamentoFinanceiro #CasalNoControle #EducaçãoFinanceira #VidaFinanceira #CasaisQueInvestem #DinheiroNoCasamento #FinançasSaudáveis
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
